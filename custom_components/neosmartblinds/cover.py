@@ -14,7 +14,7 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from homeassistant.components.cover import (
     CoverEntity,
     CoverEntityFeature,
-    ATTR_CURRENT_POSITION
+    CoverEntityStateAttribute
 )
 
 from homeassistant.const import (
@@ -370,8 +370,8 @@ class NeoSmartBlindsCover(CoverEntity, RestoreEntity):
         await super().async_added_to_hass()
         last_state = await self.async_get_last_state()
         if self._current_position is None:
-            if last_state is not None and ATTR_CURRENT_POSITION in last_state.attributes:
-                self._current_position = last_state.attributes[ATTR_CURRENT_POSITION]
+            if last_state is not None and CoverEntityStateAttribute.CURRENT_POSITION in last_state.attributes:
+                self._current_position = last_state.attributes[CoverEntityStateAttribute.CURRENT_POSITION]
             else:
                 self._current_position = 50
 
